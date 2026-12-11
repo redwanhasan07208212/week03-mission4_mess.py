@@ -35,12 +35,12 @@ Living in a mess always brings end-of-month calculation headaches. Keeping track
 
 ## 🧮 Calculation Rules
 
-| Metric             | Formula                                                        |
-| ------------------ | -------------------------------------------------------------- |
-| Meal Rate          | `Total Bazar ÷ Total Meals`                                    |
-| Member Cost        | `Member Meals × Meal Rate`                                     |
-| Member Balance     | `Member Deposit − Member Cost`                                 |
-| Settlement Status  | Positive balance → **Gets refund** \| Negative balance → **Owes** |
+| Metric            | Formula                                                           |
+| ----------------- | ----------------------------------------------------------------- |
+| Meal Rate         | `Total Bazar ÷ Total Meals`                                       |
+| Member Cost       | `Member Meals × Meal Rate`                                        |
+| Member Balance    | `Member Deposit − Member Cost`                                    |
+| Settlement Status | Positive balance → **Gets refund** \| Negative balance → **Owes** |
 
 ---
 
@@ -49,27 +49,27 @@ Living in a mess always brings end-of-month calculation headaches. Keeping track
 ```
 .
 ├── mess_utils.py   # custom module: meal_rate(), add_meal(), add_deposit(), add_bazar(), report()
-├── main.py         # interactive while-loop menu, input validation, and member data
+├── mess.py         # interactive while-loop menu, input validation, and member data
 └── README.md
 ```
 
 ### `mess_utils.py`
 
-| Function                                   | What it does                                                                                 |
-| ------------------------------------------ | -------------------------------------------------------------------------------------------- |
-| `add_meal(members, name, meals)`           | Adds the given number of meals to a member                                                   |
-| `add_deposit(members, name, amount)`       | Adds deposited money to a member's account                                                   |
-| `add_bazar(bazar_list, date_str, name, amount)` | Appends a `(date, name, amount)` tuple to `bazar_list`                                   |
-| `meal_rate(members, bazar_list)`           | Calculates and returns the meal rate (`0` if no meals exist yet) without printing            |
-| `report(members, bazar_list, today)`       | Prints the full monthly settlement report, remaining fund, and highest bazar spender (bonus) |
+| Function                                        | What it does                                                                                 |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `add_meal(members, name, meals)`                | Adds the given number of meals to a member                                                   |
+| `add_deposit(members, name, amount)`            | Adds deposited money to a member's account                                                   |
+| `add_bazar(bazar_list, date_str, name, amount)` | Appends a `(date, name, amount)` tuple to `bazar_list`                                       |
+| `meal_rate(members, bazar_list)`                | Calculates and returns the meal rate (`0` if no meals exist yet) without printing            |
+| `report(members, bazar_list, today)`            | Prints the full monthly settlement report, remaining fund, and highest bazar spender (bonus) |
 
-### `main.py`
+### `mess.py`
 
 Imports `datetime` and `mess_utils`, initializes the `members` dictionary and `bazar_list`, and runs the interactive menu loop with input validation.
 
 ---
 
-> Both files must be in the **same folder**, because `main.py` imports `mess_utils`.
+> Both files must be in the **same folder**, because `mess.py` imports `mess_utils`.
 
 ---
 
@@ -133,16 +133,16 @@ def ask_name(members, prompt="Member name: "):
 
 Using the test dataset (**Rafi:** 60 meals, ৳3,000 deposit | **Niloy:** 45 meals, ৳3,000 deposit | **Sakib:** 75 meals, ৳2,500 deposit | **Bazar:** ৳2,400 + ৳2,100 + ৳1,950 + ৳1,290):
 
-| Check                         | Result                                |
-| ----------------------------- | ------------------------------------- |
-| Total meals                   | 180                                   |
-| Total bazar                   | ৳7,740                                |
-| Meal rate                     | ৳43.00                                |
-| Rafi settlement               | Cost ৳2,580 → Gets back ৳420          |
-| Niloy settlement              | Cost ৳1,935 → Gets back ৳1,065        |
-| Sakib settlement              | Cost ৳3,225 → Owes ৳725               |
-| Remaining in mess fund        | ৳760                                  |
-| Bonus: highest bazar spender  | Rafi (৳3,690)                         |
+| Check                        | Result                         |
+| ---------------------------- | ------------------------------ |
+| Total meals                  | 180                            |
+| Total bazar                  | ৳7,740                         |
+| Meal rate                    | ৳43.00                         |
+| Rafi settlement              | Cost ৳2,580 → Gets back ৳420   |
+| Niloy settlement             | Cost ৳1,935 → Gets back ৳1,065 |
+| Sakib settlement             | Cost ৳3,225 → Owes ৳725        |
+| Remaining in mess fund       | ৳760                           |
+| Bonus: highest bazar spender | Rafi (৳3,690)                  |
 
 ---
 
